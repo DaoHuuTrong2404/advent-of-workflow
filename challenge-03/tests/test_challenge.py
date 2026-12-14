@@ -18,7 +18,7 @@ def test_score_conduct_and_band():
             {"deed": "tidied workshop", "points": 25},
         ],
     }
-    score = score_conduct(None, payload)
+    score = score_conduct.__wrapped__(None, payload)
     assert score == 50
     assert classify_band(score) == "grey"
     assert classify_band(39) == "naughty"

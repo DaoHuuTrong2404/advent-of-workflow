@@ -25,12 +25,18 @@ def test_reservations_and_pilot_failure():
         "pilot": "Rudolph",
         "pilotAvailable": False,
     }
-    assert reserve_stock(None, booking)["step"] == "reserve-stock"
-    assert reserve_wrapping_line(None, booking)["step"] == "reserve-wrapping-line"
-    assert reserve_sleigh_bay(None, booking)["step"] == "reserve-sleigh-bay"
+    assert reserve_stock.__wrapped__(None, booking)["step"] == "reserve-stock"
+    assert (
+        reserve_wrapping_line.__wrapped__(None, booking)["step"]
+        == "reserve-wrapping-line"
+    )
+    assert reserve_sleigh_bay.__wrapped__(None, booking)["step"] == "reserve-sleigh-bay"
     with pytest.raises(RuntimeError, match="unavailable"):
-        assign_pilot(None, booking)
+        assign_pilot.__wrapped__(None, booking)
 
-    assert release_sleigh_bay(None, booking)["step"] == "release-sleigh-bay"
-    assert release_wrapping_line(None, booking)["step"] == "release-wrapping-line"
-    assert release_stock(None, booking)["step"] == "release-stock"
+    assert release_sleigh_bay.__wrapped__(None, booking)["step"] == "release-sleigh-bay"
+    assert (
+        release_wrapping_line.__wrapped__(None, booking)["step"]
+        == "release-wrapping-line"
+    )
+    assert release_stock.__wrapped__(None, booking)["step"] == "release-stock"

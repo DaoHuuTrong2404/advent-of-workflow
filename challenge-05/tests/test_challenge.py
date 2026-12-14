@@ -14,9 +14,9 @@ def test_district_activity_chain_and_loads():
     ]
     results = []
     for d in districts:
-        r1 = load_roster(None, d)
-        r2 = allocate_capacity(None, r1)
-        r3 = seal_manifest(None, r2)
+        r1 = load_roster.__wrapped__(None, d)
+        r2 = allocate_capacity.__wrapped__(None, r1)
+        r3 = seal_manifest.__wrapped__(None, r2)
         results.append(r3)
 
     assert [r["sleighLoads"] for r in results] == [3, 2, 5]

@@ -8,7 +8,8 @@ from activities import read_telemetry
 
 def test_read_telemetry_comet_cycles():
     rows = [
-        read_telemetry(None, {"reindeer": "Comet", "cycle": c}) for c in range(1, 5)
+        read_telemetry.__wrapped__(None, {"reindeer": "Comet", "cycle": c})
+        for c in range(1, 5)
     ]
     assert rows[0]["heartRate"] == 62 and not rows[0]["flightReady"]
     assert rows[1]["heartRate"] == 91
