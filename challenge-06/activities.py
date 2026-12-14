@@ -19,7 +19,7 @@ def test_tube(ctx: WorkflowActivityContext, request: dict) -> dict:
 
     with DaprClient() as client:
         existing = client.get_state(STATE_STORE_NAME, state_key)
-        prior_attempts = int(existing.text) if existing.data else 0
+        prior_attempts = int(existing.data.decode("utf-8")) if existing.data else 0
         attempt = prior_attempts + 1
         client.save_state(STATE_STORE_NAME, state_key, str(attempt))
 
